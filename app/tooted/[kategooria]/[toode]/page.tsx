@@ -21,7 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kategooria, toode } = await params;
   const category = getCategory(kategooria);
   const product = getProduct(kategooria, toode);
-  if (!category || !product) return {};
+  // Throwing here too (not just in the page) gives the 404 its own title.
+  if (!category || !product) notFound();
   // "HT-55D H 55" – Interaktiivsed ekraanid": the model code alone says
   // nothing to someone searching for the kind of product.
   const name = [product.name, product.size].filter(Boolean).join(" ");
