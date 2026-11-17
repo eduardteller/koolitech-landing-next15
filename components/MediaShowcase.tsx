@@ -42,9 +42,9 @@ const MediaShowcase = () => {
             />
           </div>
           <figcaption className="flex flex-col gap-1.5 p-6">
-            <h4 className="text-lg font-semibold leading-snug text-ink">
+            <h3 className="text-lg font-semibold leading-snug text-ink">
               {title}
-            </h4>
+            </h3>
             <p className="leading-relaxed text-muted">{text}</p>
           </figcaption>
         </figure>

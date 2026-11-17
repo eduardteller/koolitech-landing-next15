@@ -1,11 +1,12 @@
 import EkellGuide from "@/components/EkellGuide";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kuidas E-Kella kasutada | KooliTech",
+export const metadata = pageMetadata({
+  title: "Kuidas E-Kella kasutada",
   description:
     "Samm-sammult juhend: ühenda kooli arvuti helisüsteemiga, paigalda E-Kell, sisesta litsentsivõti ja halda kellasid E-Kell Webis.",
-};
+  path: "/ekell/kuidas-kasutada",
+});
 
 export default function EkellGuidePage() {
   return <EkellGuide />;

@@ -1,29 +1,42 @@
 "use client";
 
-import type { Product } from "@/lib/catalog";
+import type { CatalogItem, Product } from "@/lib/catalog";
 import { Search } from "lucide-react";
 import { useState } from "react";
-import ProductCard from "./ProductCard";
+import CatalogCard, { catalogKey } from "./CatalogCard";
 
 const normalize = (text: string) => text.toLocaleLowerCase("et");
 
+const matches = (q: string, fields: (string | undefined)[]) =>
+  !q || fields.some((field) => field && normalize(field).includes(q));
+
+const productMatches = (q: string, p: Product) =>
+  matches(q, [p.name, p.sku, p.series, p.size, p.tagline]);
+
 /* Product grid with search and series chips, filtered client-side.
+   A series card stays whole when the search names the series; otherwise
+   it keeps only the sizes that match, and drops out if none do.
    No AOS here: AOS only scans on load, and filtering re-renders the cards. */
-const ProductBrowser = ({ products }: { products: Product[] }) => {
+const ProductBrowser = ({ items }: { items: CatalogItem[] }) => {
   const [query, setQuery] = useState("");
   const [series, setSeries] = useState<string | null>(null);
 
   const seriesList = [
-    ...new Set(products.flatMap((p) => (p.series ? [p.series] : []))),
+    ...new Set(items.flatMap((item) => (item.series ? [item.series] : []))),
   ];
   const q = normalize(query.trim());
-  const shown = products.filter(
-    (p) =>
-      (!series || p.series === series) &&
-      (!q ||
-        [p.name, p.sku, p.series, p.size, p.tagline].some(
-          (field) => field && normalize(field).includes(q),
-        )),
+  const shown = items
+    .filter((item) => !series || item.series === series)
+    .flatMap((item): CatalogItem[] => {
+      if (!("sizes" in item)) return productMatches(q, item) ? [item] : [];
+      if (matches(q, [item.series, item.tagline])) return [item];
+      const sizes = item.sizes.filter((p) => productMatches(q, p));
+      return sizes.length > 0 ? [{ ...item, sizes }] : [];
+    });
+  // Counted in products, like the category cards, not in cards.
+  const count = shown.reduce(
+    (sum, item) => sum + ("sizes" in item ? item.sizes.length : 1),
+    0,
   );
 
   const chip = (active: boolean) =>
@@ -77,15 +90,15 @@ const ProductBrowser = ({ products }: { products: Product[] }) => {
           </div>
         )}
         <p className="text-muted ml-auto text-sm tabular-nums" aria-live="polite">
-          {shown.length} {shown.length === 1 ? "toode" : "toodet"}
+          {count} {count === 1 ? "toode" : "toodet"}
         </p>
       </div>
 
       {shown.length > 0 ? (
         <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {shown.map((product) => (
-            <li key={`${product.category}/${product.slug}`}>
-              <ProductCard product={product} />
+          {shown.map((item) => (
+            <li key={catalogKey(item)}>
+              <CatalogCard item={item} />
             </li>
           ))}
         </ul>

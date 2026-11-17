@@ -1,5 +1,7 @@
 import ProductDetail from "@/components/catalog/ProductDetail";
+import JsonLd from "@/components/JsonLd";
 import { getCategory, getProduct, getProducts } from "@/lib/catalog";
+import { breadcrumbJsonLd, pageMetadata, summarize } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -17,9 +19,20 @@ export const generateStaticParams = () =>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kategooria, toode } = await params;
+  const category = getCategory(kategooria);
   const product = getProduct(kategooria, toode);
-  if (!product) return {};
-  return { title: `${product.name} | KooliTech`, description: product.tagline };
+  if (!category || !product) return {};
+  // "HT-55D H 55" – Interaktiivsed ekraanid": the model code alone says
+  // nothing to someone searching for the kind of product.
+  const name = [product.name, product.size].filter(Boolean).join(" ");
+  return pageMetadata({
+    title: `${name} – ${category.title}`,
+    description: summarize(product.description ?? product.tagline),
+    path: `/tooted/${category.slug}/${product.slug}`,
+    image: product.image
+      ? { url: product.image, alt: product.name }
+      : undefined,
+  });
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -28,5 +41,18 @@ export default async function ProductPage({ params }: Props) {
   const product = getProduct(kategooria, toode);
   if (!category || !product) notFound();
 
-  return <ProductDetail product={product} category={category} />;
+  // Same trail as the visible breadcrumb in ProductDetail. No Product
+  // markup: without a price or reviews Google reports it as invalid.
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Tooted", path: "/tooted" },
+    { name: category.title, path: `/tooted/${category.slug}` },
+    { name: product.name, path: `/tooted/${category.slug}/${product.slug}` },
+  ]);
+
+  return (
+    <>
+      <JsonLd data={breadcrumb} />
+      <ProductDetail product={product} category={category} />
+    </>
+  );
 }

@@ -5,7 +5,7 @@ const Cookies = () => {
     <>
       <Policies eyebrow="Küpsised">
         <h1>Küpsiste kasutamine</h1>
-        <h3>Mis on küpsised?</h3>
+        <h2>Mis on küpsised?</h2>
         <p>
           Küpsis on väike tekstifail, mille veebisait salvestab teie arvutisse
           või telefoni, kui külastate veebisaiti. Nii jätab veebisait mõneks
@@ -14,7 +14,7 @@ const Cookies = () => {
           te neid iga kord uuesti sisestama, kui naasete saidile või liigute
           lehelt lehele.
         </p>
-        <h3>Kuidas me küpsiseid kasutame?</h3>
+        <h2>Kuidas me küpsiseid kasutame?</h2>
         <p>
           Kasutame <strong>seansiküpsiseid</strong>, mis kustutatakse
           automaatselt pärast igat külastust. Nende abil kogume järgmisi
@@ -23,7 +23,7 @@ const Cookies = () => {
           brauseril need meelde jätta) ning viimati külastatud koolitech.ee
           lehe aadress.
         </p>
-        <h3>Kuidas küpsiseid hallata?</h3>
+        <h2>Kuidas küpsiseid hallata?</h2>
         <p>
           Küpsiseid saate hallata ja kustutada oma soovi järgi. Saate kustutada
           kõik küpsised, mis on juba teie seadmes, ja seadistada brauseri nii,

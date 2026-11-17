@@ -1,5 +1,10 @@
 import type { Category } from "@/content/categories";
-import { getRelated, quoteHref, type Product } from "@/lib/catalog";
+import {
+  getRelated,
+  getSizes,
+  quoteHref,
+  type Product,
+} from "@/lib/catalog";
 import { Check, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +12,8 @@ import CtaBand from "../CtaBand";
 import Footer from "../Footer";
 import HeaderPrimary from "../HeaderPrimary";
 import SpecPlate from "../SpecPlate";
-import ProductCard from "./ProductCard";
+import CatalogCard, { catalogKey } from "./CatalogCard";
+import SizeLinks from "./SizeLinks";
 
 interface Props {
   product: Product;
@@ -18,6 +24,7 @@ const ProductDetail = ({ product, category }: Props) => {
   const { Icon } = category;
   const badge = [product.series, product.size].filter(Boolean).join(" · ");
   const related = getRelated(product);
+  const sizes = getSizes(product);
 
   return (
     <>
@@ -113,6 +120,18 @@ const ProductDetail = ({ product, category }: Props) => {
                     ))}
                   </ul>
 
+                  {sizes.length > 1 && (
+                    <nav aria-labelledby="sizes-title" className="mt-8">
+                      <p
+                        id="sizes-title"
+                        className="text-muted mb-2 text-xs font-semibold tracking-wider uppercase"
+                      >
+                        {product.series} suurused
+                      </p>
+                      <SizeLinks sizes={sizes} current={product.slug} />
+                    </nav>
+                  )}
+
                   <div className="mt-10 flex flex-wrap items-center gap-5">
                     <Link
                       href={quoteHref(product.name)}
@@ -170,9 +189,9 @@ const ProductDetail = ({ product, category }: Props) => {
                   Sarnased tooted
                 </h2>
                 <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {related.map((other) => (
-                    <li key={other.slug}>
-                      <ProductCard product={other} />
+                  {related.map((item) => (
+                    <li key={catalogKey(item)}>
+                      <CatalogCard item={item} />
                     </li>
                   ))}
                 </ul>

@@ -93,9 +93,9 @@ const App = () => {
                 <p className="text-kicker mb-5 text-xs font-semibold tracking-widest uppercase">
                   Tunniplaanid
                 </p>
-                <h3 className="text-ink text-2xl leading-tight font-semibold tracking-tight md:text-3xl">
+                <h2 className="text-ink text-2xl leading-tight font-semibold tracking-tight md:text-3xl">
                   Terve kooliaasta ajakavad ühes kohas
-                </h3>
+                </h2>
 
                 <PointsList
                   text={[
@@ -121,9 +121,9 @@ const App = () => {
                   <span className="bg-kicker inline-block h-2 w-2 animate-pulse rounded-full" />
                   Häiresüsteem
                 </p>
-                <h3 className="text-ink text-2xl leading-tight font-semibold tracking-tight md:text-3xl">
+                <h2 className="text-ink text-2xl leading-tight font-semibold tracking-tight md:text-3xl">
                   Reageeri sekunditega
-                </h3>
+                </h2>
 
                 <PointsList
                   text={[
@@ -182,9 +182,9 @@ const App = () => {
                 <p className="text-kicker mb-5 text-xs font-semibold tracking-widest uppercase">
                   Veebiliides
                 </p>
-                <h3 className="text-ink text-2xl leading-tight font-semibold tracking-tight md:text-3xl">
+                <h2 className="text-ink text-2xl leading-tight font-semibold tracking-tight md:text-3xl">
                   Halda koolikellasid igal ajal ja igal pool
-                </h3>
+                </h2>
 
                 <PointsList
                   text={[
