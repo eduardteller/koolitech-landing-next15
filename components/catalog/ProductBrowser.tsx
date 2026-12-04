@@ -11,7 +11,11 @@ const matches = (q: string, fields: (string | undefined)[]) =>
   !q || fields.some((field) => field && normalize(field).includes(q));
 
 const productMatches = (q: string, p: Product) =>
-  matches(q, [p.name, p.sku, p.series, p.size, p.tagline]);
+  matches(q, [p.name, p.sku, p.brand, p.series, p.size, p.tagline]);
+
+// Chip label: the brand and the series, as on the series card.
+const seriesLabel = (item: CatalogItem) =>
+  [item.brand, item.series].filter(Boolean).join(" ");
 
 /* Product grid with search and series chips, filtered client-side.
    A series card stays whole when the search names the series; otherwise
@@ -21,15 +25,20 @@ const ProductBrowser = ({ items }: { items: CatalogItem[] }) => {
   const [query, setQuery] = useState("");
   const [series, setSeries] = useState<string | null>(null);
 
+  // Series name → chip label, in catalog order.
   const seriesList = [
-    ...new Set(items.flatMap((item) => (item.series ? [item.series] : []))),
+    ...new Map(
+      items.flatMap((item) =>
+        item.series ? [[item.series, seriesLabel(item)] as const] : [],
+      ),
+    ),
   ];
   const q = normalize(query.trim());
   const shown = items
     .filter((item) => !series || item.series === series)
     .flatMap((item): CatalogItem[] => {
       if (!("sizes" in item)) return productMatches(q, item) ? [item] : [];
-      if (matches(q, [item.series, item.tagline])) return [item];
+      if (matches(q, [item.brand, item.series, item.tagline])) return [item];
       const sizes = item.sizes.filter((p) => productMatches(q, p));
       return sizes.length > 0 ? [{ ...item, sizes }] : [];
     });
@@ -76,7 +85,7 @@ const ProductBrowser = ({ items }: { items: CatalogItem[] }) => {
             >
               Kõik
             </button>
-            {seriesList.map((name) => (
+            {seriesList.map(([name, label]) => (
               <button
                 key={name}
                 type="button"
@@ -84,7 +93,7 @@ const ProductBrowser = ({ items }: { items: CatalogItem[] }) => {
                 onClick={() => setSeries(name)}
                 className={chip(series === name)}
               >
-                {name}
+                {label}
               </button>
             ))}
           </div>

@@ -6,8 +6,9 @@ import type { Product } from "@/lib/catalog";
 
    {
      slug: "hikvision-ds-d5b65rb-ep",      // URL: /tooted/<category>/<slug>
-     name: "Hikvision DS-D5B65RB/EP",
+     name: "Hikvision DS-D5B65RB/EP",      // brand first: it goes into the page title
      sku: "DS-D5B65RB/EP",                 // searchable
+     brand: "Hikvision",                   // names a series card and its chip
      category: "interaktiivsed-ekraanid",  // a slug from content/categories.ts
      series: "Performance",                // badge + filter chip (or a sub-type, e.g. "Kinnitused")
      size: '65"',
@@ -16,12 +17,15 @@ import type { Product } from "@/lib/catalog";
      highlights: ["…", "…", "…"],          // the first 3 show on the card
      specs: [{ label: "Diagonaal", value: '65"' }],
      image: "/assets/products/ds-d5b65rb-ep.png",
+     gallery: [{ src: "…", alt: "…" }],    // more photos, product page only
+     drawings: [{ src: "…", alt: "…" }],   // dimension drawings (WebP), under the specs
      order: 1,                             // lower comes first; then by name
    },
 
    Order numbers use the category's position in content/categories.ts as
    the hundreds digit (audio 4xx, intercoms 8xx), so "Kõik tooted" stays
-   grouped by category.
+   grouped by category. Within interactive displays, Hisense (1–3) comes
+   first, then ITATOUCH H (1x), S (2x) and DualView (3x).
 
    A series listed in `seriesCards` (below) shows as one card in the
    catalog, with its sizes listed under it; each size keeps its own page.
@@ -30,6 +34,9 @@ import type { Product } from "@/lib/catalog";
 /* Series shown as a single card, keyed by the products' `series`. The
    card's highlights and image come from the series' first product. */
 export const seriesCards: Record<string, { tagline: string }> = {
+  WE3FE: {
+    tagline: "4K puuteekraan Android 14, Google EDLA ja Play poega.",
+  },
   "H-seeria": {
     tagline: "4K puuteekraan Android 14 ja Google EDLA toega.",
   },
@@ -153,7 +160,7 @@ const hHighlights = [
 ];
 
 const hDescription = (size: string) =>
-  `${size} interaktiivne ekraan Android 14 ja Google EDLA toega. Infrapuna-puutetundlikkus tunneb ära sõrme, pliiatsi või mis tahes eseme ning Zero Bonding klaas hoiab vahe ekraanini minimaalse, nii et joon tekib täpselt pliiatsi alla. Tahvlirakenduses saab kirjutada, joonistada ja märkmeid teha, kuni neli õpilast saavad korraga oma ekraani jagada ning tunni materjalid saab QR-koodiga telefoni. Valgusandur kohandab heledust ruumi valgusega ja sinise valguse filter säästab silmi.`;
+  `ITATOUCH ${size} interaktiivne ekraan Android 14 ja Google EDLA toega. Infrapuna-puutetundlikkus tunneb ära sõrme, pliiatsi või mis tahes eseme ning Zero Bonding klaas hoiab vahe ekraanini minimaalse, nii et joon tekib täpselt pliiatsi alla. Tahvlirakenduses saab kirjutada, joonistada ja märkmeid teha, kuni neli õpilast saavad korraga oma ekraani jagada ning tunni materjalid saab QR-koodiga telefoni. Valgusandur kohandab heledust ruumi valgusega ja sinise valguse filter säästab silmi.`;
 
 // S series rows that are the same in every size.
 const sSeries = {
@@ -207,7 +214,7 @@ const sHighlights = (android: string) => [
 ];
 
 const sDescription = (size: string) =>
-  `${size} interaktiivne ekraan võimsama 8-tuumalise Rockchip RK3576 protsessoriga: 8 või 16 GB mälu ja tehisintellekti kiirendi jaksavad korraga tahvlirakendust, videotundi ja muid rakendusi. OPS-pessa saab lisada Windowsi arvuti ning ekraani esiküljel on 7 kiirnuppu. Infrapuna-puutetundlikkus, Zero Bonding klaas, ekraani jagamine QR-koodiga ja valgusandur on samad nagu H-seerial.`;
+  `ITATOUCH ${size} interaktiivne ekraan võimsama 8-tuumalise Rockchip RK3576 protsessoriga: 8 või 16 GB mälu ja tehisintellekti kiirendi jaksavad korraga tahvlirakendust, videotundi ja muid rakendusi. OPS-pessa saab lisada Windowsi arvuti ning ekraani esiküljel on 7 kiirnuppu. Infrapuna-puutetundlikkus, Zero Bonding klaas, ekraani jagamine QR-koodiga ja valgusandur on samad nagu H-seerial.`;
 
 // DualView rows that are the same in every size.
 const dualView = {
@@ -251,14 +258,268 @@ const dualViewHighlights = [
 ];
 
 const dualViewDescription = (screen: string, width: string) =>
-  `Tahvel, mille keskel on ${screen} 4K puuteekraan ja mõlemal pool tavalised kirjutustahvlid, kokku umbes ${width} m lai. Külgtahvlitele kirjutatakse markeriga nagu harilikule tahvlile, kirjutatu kandub ekraanile ja salvestub ning õpilased saavad selle QR-koodiga oma telefoni. Tahvli serva nuppudega saab salvestada, jagada, ekraani poolitada või hääletuse käivitada. Ekraanil töötab Android, lisavalikuna ka Windowsi OPS-arvuti.`;
+  `ITATOUCH DualView tahvel, mille keskel on ${screen} 4K puuteekraan ja mõlemal pool tavalised kirjutustahvlid, kokku umbes ${width} m lai. Külgtahvlitele kirjutatakse markeriga nagu harilikule tahvlile, kirjutatu kandub ekraanile ja salvestub ning õpilased saavad selle QR-koodiga oma telefoni. Tahvli serva nuppudega saab salvestada, jagada, ekraani poolitada või hääletuse käivitada. Ekraanil töötab Android, lisavalikuna ka Windowsi OPS-arvuti.`;
+
+/* Hisense WE3FE interactive displays (65WE3FE, 75WE3FE, 86WE3FE). Specs,
+   photos and dimension drawings come from hisense-b2b.com; the photos are
+   trimmed and padded to 4:3, the drawings trimmed. */
+
+// Rows that are the same in every size.
+const we3fe = {
+  panel: {
+    label: "Paneel",
+    value: "D-LED, 10-bitine (1,07 miljardit värvi), 72% NTSC",
+  },
+  brightness: { label: "Heledus", value: "400 cd/m²" },
+  lifetime: { label: "Ekraani eluiga", value: "50 000 h" },
+  touch: {
+    label: "Puutetehnoloogia",
+    value: "Infrapuna, kuni 40 puutepunkti (Windows ja Android)",
+  },
+  accuracy: {
+    label: "Puute täpsus",
+    value: "± 1,5 mm üle 90% pinnast; kirjutuskõrgus 1,5 mm, väikseim puuteese 3 mm",
+  },
+  glass: { label: "Klaas", value: "Peegeldusvastane (anti-glare) klaas" },
+  os: {
+    label: "Operatsioonisüsteem",
+    value: "Android 14, Google EDLA sertifikaat ja Google Play pood",
+  },
+  cpu: {
+    label: "Protsessor",
+    value: "4 × Cortex-A73, kuni 1,39 GHz; GPU Mali-G52 MC1",
+  },
+  memory: { label: "Mälu", value: "8 GB RAM, 128 GB" },
+  speakers: { label: "Kõlarid", value: "2 × 16 W" },
+  network: {
+    label: "Võrk",
+    value:
+      "Kaks WiFi-moodulit (WiFi 6 ja WiFi 5, 2,4 ja 5 GHz), vahetatav moodul; Bluetooth 5.2; LAN sisend ja väljund (gigabit)",
+  },
+  inputs: {
+    label: "Sisendid",
+    value:
+      "3 × HDMI 2.1, DisplayPort 1.2a, VGA, 2 × USB-C (esiküljel 65 W laadimisega), 3 × USB 3.0, 2 × USB 2.0, 3 × puute-USB, heli sisend, RS232, TF-kaardi pesa",
+  },
+  outputs: {
+    label: "Väljundid",
+    value: "HDMI, optiline heli (S/PDIF), liiniväljund, LAN",
+  },
+  ops: { label: "OPS-arvuti", value: "OPS-pesa, Windowsi arvuti lisavalikuna" },
+  frame: { label: "Raami värv", value: "Must" },
+  certificates: {
+    label: "Sertifikaadid",
+    value: "TÜV Rheinland (vähendatud sinine valgus), Energy Star 8.0",
+  },
+  inBox: {
+    label: "Komplektis",
+    value:
+      "2 pliiatsit, kaugjuhtimispult, patareid, toitekaabel, seinakinnitus, kasutusjuhend",
+  },
+  options: { label: "Lisavalikud", value: "Ratastel alus, OPS-arvuti" },
+  environment: { label: "Töökeskkond", value: "0…+40 °C, niiskus 20–80%" },
+};
+
+const we3feHighlights = [
+  "Android 14, Google EDLA ja Play pood",
+  "4K UHD, 400 cd/m², peegeldusvastane klaas",
+  "Kuni 40 puutepunkti, kirjutuskõrgus 1,5 mm",
+  "Ekraani jagamine: AirPlay, Miracast, Chromecast",
+  "Kaks WiFi-moodulit: jagamine ja võrk korraga",
+  "TÜV Rheinlandi silmakaitse, Energy Star 8.0",
+];
+
+const we3feDescription = (size: string) =>
+  `Hisense ${size} interaktiivne ekraan Android 14 ja Google EDLA sertifikaadiga: Google Play pood ja Google'i rakendused töötavad otse ekraanil. 4K UHD paneel heledusega 400 cd/m² ja peegeldusvastane klaas hoiavad pildi selgena ka valges klassis ning 178° vaatenurga tõttu näeb tahvlit iga õpilane. Infrapuna-puutetundlikkus tunneb korraga ära kuni 40 puudet ja madal kirjutuskõrgus teeb pliiatsiga kirjutamise paberil kirjutamise sarnaseks. Tahvlirakenduses on valemiredaktor, mõttekaart ja käekirja tuvastus, ekraani saab jagada AirPlay, Miracasti ja Chromecastiga ning kaks WiFi-moodulit hoiavad jagamise ja võrguühenduse korraga töös. TÜV Rheinlandi sertifikaadiga vähendatud sinine valgus säästab silmi.`;
+
+// Photo views in file order (hisense-<model>-<n>.webp). The first is the
+// main image; the 86″ has no back view.
+const we3feViews = [
+  "eest nurga alt",
+  "eest nurga alt, ekraan välja lülitatud",
+  "otse eest",
+  "küljelt",
+  "teiselt küljelt",
+  "tagant",
+  "alumine serv liidestega",
+  "ülemine serv",
+];
+
+const we3feImages = (model: string, views: string[]) => {
+  const file = (n: number | string) =>
+    `/assets/products/hisense-${model.toLowerCase()}-${n}.webp`;
+  return {
+    image: file(1),
+    gallery: views.slice(1).map((view, i) => ({
+      src: file(i + 2),
+      alt: `Hisense ${model} ${view}`,
+    })),
+    drawings: [
+      {
+        src: file("joonis-1"),
+        alt: `Hisense ${model} mõõtjoonis: esikülg, küljed ja servad`,
+      },
+      {
+        src: file("joonis-2"),
+        alt: `Hisense ${model} mõõtjoonis: tagakülg ja VESA-kinnituse avad`,
+      },
+    ],
+  };
+};
 
 export const products: Product[] = [
-  /* ── Interaktiivsed ekraanid: H-seeria ──────────────────────── */
+  /* ── Interaktiivsed ekraanid: Hisense WE3FE ─────────────────── */
+  {
+    slug: "hisense-65we3fe",
+    name: "Hisense 65WE3FE",
+    sku: "65WE3FE",
+    brand: "Hisense",
+    category: "interaktiivsed-ekraanid",
+    series: "WE3FE",
+    size: '65"',
+    tagline: "65″ 4K puuteekraan tavalisse klassiruumi.",
+    description: we3feDescription("65″"),
+    highlights: we3feHighlights,
+    specs: [
+      { label: "Diagonaal", value: '65"' },
+      ifp.resolution,
+      we3fe.panel,
+      we3fe.brightness,
+      { label: "Kontrastsus", value: "5000:1" },
+      { label: "Reaktsiooniaeg", value: "6,5 ms" },
+      ifp.viewing,
+      we3fe.lifetime,
+      we3fe.touch,
+      we3fe.accuracy,
+      we3fe.glass,
+      we3fe.os,
+      we3fe.cpu,
+      we3fe.memory,
+      we3fe.speakers,
+      we3fe.network,
+      we3fe.inputs,
+      we3fe.outputs,
+      we3fe.ops,
+      {
+        label: "Toide",
+        value:
+          "100–240 V AC, tavaliselt 140 W, kuni 295 W (ilma OPS-ita), ooterežiimis alla 0,5 W",
+      },
+      { label: "Mõõdud", value: "1491 × 898,5 × 98,8 mm" },
+      { label: "Kaal", value: "31,4 kg" },
+      { label: "VESA", value: "600 × 400 mm" },
+      we3fe.frame,
+      we3fe.certificates,
+      we3fe.inBox,
+      we3fe.options,
+      we3fe.environment,
+    ],
+    ...we3feImages("65WE3FE", we3feViews),
+    order: 1,
+  },
+  {
+    slug: "hisense-75we3fe",
+    name: "Hisense 75WE3FE",
+    sku: "75WE3FE",
+    brand: "Hisense",
+    category: "interaktiivsed-ekraanid",
+    series: "WE3FE",
+    size: '75"',
+    tagline: "75″ 4K puuteekraan suuremasse klassiruumi.",
+    description: we3feDescription("75″"),
+    highlights: we3feHighlights,
+    specs: [
+      { label: "Diagonaal", value: '75"' },
+      ifp.resolution,
+      we3fe.panel,
+      we3fe.brightness,
+      { label: "Kontrastsus", value: "5500:1" },
+      { label: "Reaktsiooniaeg", value: "6,5 ms" },
+      ifp.viewing,
+      we3fe.lifetime,
+      we3fe.touch,
+      we3fe.accuracy,
+      we3fe.glass,
+      we3fe.os,
+      we3fe.cpu,
+      we3fe.memory,
+      we3fe.speakers,
+      we3fe.network,
+      we3fe.inputs,
+      we3fe.outputs,
+      we3fe.ops,
+      {
+        label: "Toide",
+        value:
+          "100–240 V AC, tavaliselt 175 W, kuni 330 W (ilma OPS-ita), ooterežiimis alla 0,5 W",
+      },
+      { label: "Mõõdud", value: "1712 × 1022 × 99 mm" },
+      { label: "Kaal", value: "41,8 kg" },
+      { label: "VESA", value: "800 × 400 mm" },
+      we3fe.frame,
+      we3fe.certificates,
+      we3fe.inBox,
+      we3fe.options,
+      we3fe.environment,
+    ],
+    ...we3feImages("75WE3FE", we3feViews),
+    order: 2,
+  },
+  {
+    slug: "hisense-86we3fe",
+    name: "Hisense 86WE3FE",
+    sku: "86WE3FE",
+    brand: "Hisense",
+    category: "interaktiivsed-ekraanid",
+    series: "WE3FE",
+    size: '86"',
+    tagline: "86″ 4K puuteekraan suurde klassi ja õppesaali.",
+    description: we3feDescription("86″"),
+    highlights: we3feHighlights,
+    specs: [
+      { label: "Diagonaal", value: '86"' },
+      ifp.resolution,
+      we3fe.panel,
+      we3fe.brightness,
+      { label: "Kontrastsus", value: "1200:1" },
+      { label: "Reaktsiooniaeg", value: "8 ms" },
+      ifp.viewing,
+      we3fe.lifetime,
+      we3fe.touch,
+      we3fe.accuracy,
+      we3fe.glass,
+      we3fe.os,
+      we3fe.cpu,
+      we3fe.memory,
+      we3fe.speakers,
+      we3fe.network,
+      we3fe.inputs,
+      we3fe.outputs,
+      we3fe.ops,
+      {
+        label: "Toide",
+        value:
+          "100–240 V AC, tavaliselt 255 W, kuni 410 W (ilma OPS-ita), ooterežiimis alla 0,5 W",
+      },
+      { label: "Mõõdud", value: "1957 × 1159,9 × 97,1 mm" },
+      { label: "Kaal", value: "51 kg" },
+      { label: "VESA", value: "800 × 600 mm" },
+      we3fe.frame,
+      we3fe.certificates,
+      we3fe.inBox,
+      we3fe.options,
+      we3fe.environment,
+    ],
+    ...we3feImages("86WE3FE", we3feViews.slice(0, 5).concat(we3feViews[6])),
+    order: 3,
+  },
+
+  /* ── Interaktiivsed ekraanid: ITATOUCH H-seeria ─────────────── */
   {
     slug: "ht-55d-h",
-    name: "HT-55D H",
+    name: "ITATOUCH HT-55D H",
     sku: "HT-55D H",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "H-seeria",
     size: '55"',
@@ -298,8 +559,9 @@ export const products: Product[] = [
   },
   {
     slug: "ht-65d-h",
-    name: "HT-65D H",
+    name: "ITATOUCH HT-65D H",
     sku: "HT-65D H",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "H-seeria",
     size: '65"',
@@ -339,8 +601,9 @@ export const products: Product[] = [
   },
   {
     slug: "ht-75d-h",
-    name: "HT-75D H",
+    name: "ITATOUCH HT-75D H",
     sku: "HT-75D H",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "H-seeria",
     size: '75"',
@@ -380,8 +643,9 @@ export const products: Product[] = [
   },
   {
     slug: "ht-86d-h",
-    name: "HT-86D H",
+    name: "ITATOUCH HT-86D H",
     sku: "HT-86D H",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "H-seeria",
     size: '86"',
@@ -421,8 +685,9 @@ export const products: Product[] = [
   },
   {
     slug: "ht-98d-h",
-    name: "HT-98D H",
+    name: "ITATOUCH HT-98D H",
     sku: "HT-98D H",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "H-seeria",
     size: '98"',
@@ -461,11 +726,12 @@ export const products: Product[] = [
     order: 15,
   },
 
-  /* ── Interaktiivsed ekraanid: S-seeria ──────────────────────── */
+  /* ── Interaktiivsed ekraanid: ITATOUCH S-seeria ─────────────── */
   {
     slug: "ht-65d-s",
-    name: "HT-65D S",
+    name: "ITATOUCH HT-65D S",
     sku: "HT-65D S",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "S-seeria",
     size: '65"',
@@ -505,8 +771,9 @@ export const products: Product[] = [
   },
   {
     slug: "ht-75d-s",
-    name: "HT-75D S",
+    name: "ITATOUCH HT-75D S",
     sku: "HT-75D S",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "S-seeria",
     size: '75"',
@@ -546,8 +813,9 @@ export const products: Product[] = [
   },
   {
     slug: "ht-86d-s",
-    name: "HT-86D S",
+    name: "ITATOUCH HT-86D S",
     sku: "HT-86D S",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "S-seeria",
     size: '86"',
@@ -587,8 +855,9 @@ export const products: Product[] = [
   },
   {
     slug: "ht-98d-s",
-    name: "HT-98D S",
+    name: "ITATOUCH HT-98D S",
     sku: "HT-98D S",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "S-seeria",
     size: '98"',
@@ -628,8 +897,9 @@ export const products: Product[] = [
   },
   {
     slug: "ht-110d-s",
-    name: "HT-110D S",
+    name: "ITATOUCH HT-110D S",
     sku: "HT-110D S",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "S-seeria",
     size: '110"',
@@ -668,11 +938,12 @@ export const products: Product[] = [
     order: 25,
   },
 
-  /* ── Interaktiivsed ekraanid: DualView tahvlid ──────────────── */
+  /* ── Interaktiivsed ekraanid: ITATOUCH DualView ─────────────── */
   {
     slug: "ht-156db",
-    name: "HT-156DB",
+    name: "ITATOUCH HT-156DB",
     sku: "HT-156DB",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "DualView",
     size: '156"',
@@ -700,8 +971,9 @@ export const products: Product[] = [
   },
   {
     slug: "ht-166db",
-    name: "HT-166DB",
+    name: "ITATOUCH HT-166DB",
     sku: "HT-166DB",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "DualView",
     size: '166"',
@@ -729,8 +1001,9 @@ export const products: Product[] = [
   },
   {
     slug: "ht-178db",
-    name: "HT-178DB",
+    name: "ITATOUCH HT-178DB",
     sku: "HT-178DB",
+    brand: "ITATOUCH",
     category: "interaktiivsed-ekraanid",
     series: "DualView",
     size: '178"',

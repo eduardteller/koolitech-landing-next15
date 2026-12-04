@@ -5,10 +5,16 @@ import {
 } from "@/content/categories";
 import { products, seriesCards } from "@/content/products";
 
+/** A picture on the product page, with its alt text. */
+export type ProductImage = { src: string; alt: string };
+
 export type Product = {
   slug: string;
+  /** Shown name; starts with the brand when there is one ("Hisense 65WE3FE"). */
   name: string;
   sku?: string;
+  /** Manufacturer: names a series card and its filter chip. */
+  brand?: string;
   category: CategorySlug;
   /** Series or sub-type ("Value", "Kinnitused"): the card badge and filter chip. */
   series?: string;
@@ -21,6 +27,11 @@ export type Product = {
   specs?: { label: string; value: string; note?: string }[];
   /** Path under public/, e.g. /assets/products/x.png */
   image?: string;
+  /** More photos after `image`, for the gallery on the product page. */
+  gallery?: ProductImage[];
+  /** Dimension drawings, shown under the specs. WebP, so their size can
+      be read from the file (lib/webp-size.ts). */
+  drawings?: ProductImage[];
   order?: number;
 };
 
@@ -28,6 +39,7 @@ export type Product = {
     one catalog card. */
 export type ProductSeries = {
   series: string;
+  brand?: string;
   category: CategorySlug;
   tagline: string;
   highlights: string[];
@@ -95,6 +107,7 @@ const toCards = (list: Product[]): CatalogItem[] => {
     }
     const created: ProductSeries = {
       series,
+      brand: product.brand,
       category: product.category,
       tagline: seriesCards[series].tagline,
       highlights: product.highlights,

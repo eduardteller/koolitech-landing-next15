@@ -28,7 +28,7 @@ export const categories = [
     slug: "interaktiivsed-ekraanid",
     title: "Interaktiivsed ekraanid",
     description:
-      "Puutetundlikud ekraanid ja nutitahvlid kaasaegseks ja kaasavaks õppetööks.",
+      "Hisense ja ITATOUCH puutetundlikud ekraanid ja nutitahvlid kaasaegseks ja kaasavaks õppetööks.",
     Icon: Presentation,
   },
   {

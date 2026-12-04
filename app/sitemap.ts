@@ -1,4 +1,4 @@
-import { getCategories, getProducts } from "@/lib/catalog";
+import { getCategories, getProducts, type Product } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/seo";
 import type { MetadataRoute } from "next";
 
@@ -17,13 +17,28 @@ const pages = [
   "/cookies",
 ];
 
+const url = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
+
+// A product page's pictures, so image search can find them.
+const productImages = (product: Product) =>
+  [
+    product.image,
+    ...(product.gallery ?? []).map((image) => image.src),
+    ...(product.drawings ?? []).map((image) => image.src),
+  ].flatMap((src) => (src ? [`${SITE_URL}${src}`] : []));
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    ...pages,
-    ...getCategories().map(({ slug }) => `/tooted/${slug}`),
-    ...getProducts().map(
-      ({ category, slug }) => `/tooted/${category}/${slug}`,
-    ),
+  return [
+    ...[
+      ...pages,
+      ...getCategories().map(({ slug }) => `/tooted/${slug}`),
+    ].map((path) => ({ url: url(path) })),
+    ...getProducts().map((product) => {
+      const images = productImages(product);
+      return {
+        url: url(`/tooted/${product.category}/${product.slug}`),
+        ...(images.length > 0 && { images }),
+      };
+    }),
   ];
-  return paths.map((path) => ({ url: `${SITE_URL}${path === "/" ? "" : path}` }));
 }

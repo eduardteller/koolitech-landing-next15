@@ -13,6 +13,8 @@ const SeriesCard = ({ series }: { series: ProductSeries }) => {
   const { Icon } = categories.find((c) => c.slug === series.category)!;
   const first = series.sizes[0];
   const last = series.sizes[series.sizes.length - 1];
+  // "ITATOUCH H-seeria": the series name alone doesn't say whose it is.
+  const title = [series.brand, series.series].filter(Boolean).join(" ");
   const range =
     series.sizes.length > 1
       ? `${first.size?.replace(/"$/, "")}–${last.size}`
@@ -26,7 +28,7 @@ const SeriesCard = ({ series }: { series: ProductSeries }) => {
         {series.image ? (
           <Image
             src={series.image}
-            alt={series.series}
+            alt={title}
             fill
             sizes="(min-width: 1280px) 20rem, (min-width: 640px) 45vw, 90vw"
             className="object-contain p-4"
@@ -53,7 +55,7 @@ const SeriesCard = ({ series }: { series: ProductSeries }) => {
           href={`/tooted/${first.category}/${first.slug}`}
           className="after:absolute after:inset-0 after:rounded-xl"
         >
-          {series.series}
+          {title}
         </Link>
       </h3>
       <p className="text-muted mt-1 text-sm leading-relaxed">

@@ -2,6 +2,7 @@ import ProductDetail from "@/components/catalog/ProductDetail";
 import JsonLd from "@/components/JsonLd";
 import { getCategory, getProduct, getProducts } from "@/lib/catalog";
 import { breadcrumbJsonLd, pageMetadata, summarize } from "@/lib/seo";
+import { webpSize } from "@/lib/webp-size";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -23,15 +24,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProduct(kategooria, toode);
   // Throwing here too (not just in the page) gives the 404 its own title.
   if (!category || !product) notFound();
-  // "HT-55D H 55" – Interaktiivsed ekraanid": the model code alone says
-  // nothing to someone searching for the kind of product.
+  // "ITATOUCH HT-55D H 55" – Interaktiivsed ekraanid": the brand and model
+  // code alone say nothing to someone searching for the kind of product.
   const name = [product.name, product.size].filter(Boolean).join(" ");
   return pageMetadata({
     title: `${name} – ${category.title}`,
     description: summarize(product.description ?? product.tagline),
     path: `/tooted/${category.slug}/${product.slug}`,
     image: product.image
-      ? { url: product.image, alt: product.name }
+      ? {
+          url: product.image,
+          alt: product.name,
+          ...(webpSize(product.image) ?? {}),
+        }
       : undefined,
   });
 }

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Tootevalik",
   description:
-    "Interaktiivsed ekraanid, helitehnika, võrguseadmed, interkomid ja muu koolitehnika koos paigalduse ja toega.",
+    "Hisense ja ITATOUCH interaktiivsed ekraanid, helitehnika, võrguseadmed, interkomid ja muu koolitehnika koos paigalduse ja toega.",
   path: "/tooted",
 });
 

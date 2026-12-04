@@ -4,7 +4,9 @@ import {
   getSizes,
   quoteHref,
   type Product,
+  type ProductImage,
 } from "@/lib/catalog";
+import { webpSize } from "@/lib/webp-size";
 import { Check, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,6 +15,7 @@ import Footer from "../Footer";
 import HeaderPrimary from "../HeaderPrimary";
 import SpecPlate from "../SpecPlate";
 import CatalogCard, { catalogKey } from "./CatalogCard";
+import ProductGallery from "./ProductGallery";
 import SizeLinks from "./SizeLinks";
 
 interface Props {
@@ -25,6 +28,11 @@ const ProductDetail = ({ product, category }: Props) => {
   const badge = [product.series, product.size].filter(Boolean).join(" · ");
   const related = getRelated(product);
   const sizes = getSizes(product);
+  const images: ProductImage[] = product.image
+    ? [{ src: product.image, alt: product.name }, ...(product.gallery ?? [])]
+    : [];
+  const drawings = product.drawings ?? [];
+  const hasSpecs = !!product.specs && product.specs.length > 0;
 
   return (
     <>
@@ -61,20 +69,10 @@ const ProductDetail = ({ product, category }: Props) => {
               </nav>
 
               <div className="mt-10 grid items-start gap-12 md:grid-cols-2">
-                {/* White behind manufacturer photos, as in ProductCard */}
-                <div
-                  className={`${product.image ? "bg-white" : "bg-surface"} border-line relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border shadow-sm`}
-                >
-                  {product.image ? (
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      fill
-                      priority
-                      sizes="(min-width: 768px) 45vw, 90vw"
-                      className="object-contain p-8"
-                    />
-                  ) : (
+                {images.length > 0 ? (
+                  <ProductGallery images={images} />
+                ) : (
+                  <div className="bg-surface border-line relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border shadow-sm">
                     <span className="bg-primary-tint flex h-24 w-24 items-center justify-center rounded-xl">
                       <Icon
                         size={44}
@@ -83,8 +81,8 @@ const ProductDetail = ({ product, category }: Props) => {
                         aria-hidden="true"
                       />
                     </span>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 <div>
                   {badge && (
@@ -151,7 +149,7 @@ const ProductDetail = ({ product, category }: Props) => {
             </div>
           </section>
 
-          {product.specs && product.specs.length > 0 && (
+          {(hasSpecs || drawings.length > 0) && (
             <section
               aria-labelledby="specs-title"
               className="bg-surface px-6 py-24 sm:px-8"
@@ -163,15 +161,61 @@ const ProductDetail = ({ product, category }: Props) => {
                 >
                   Tehnilised andmed
                 </h2>
-                <SpecPlate
-                  title={product.name}
-                  tag={product.sku !== product.name ? product.sku : undefined}
-                  rows={product.specs}
-                />
-                <p className="text-muted mt-4 text-xs leading-relaxed">
-                  Tootja võib tehnilisi andmeid muuta. Täpse komplekti
-                  kinnitame pakkumises.
-                </p>
+                {hasSpecs && (
+                  <>
+                    <SpecPlate
+                      title={product.name}
+                      tag={
+                        product.sku !== product.name ? product.sku : undefined
+                      }
+                      rows={product.specs!}
+                    />
+                    <p className="text-muted mt-4 text-xs leading-relaxed">
+                      Tootja võib tehnilisi andmeid muuta. Täpse komplekti
+                      kinnitame pakkumises.
+                    </p>
+                  </>
+                )}
+
+                {drawings.length > 0 && (
+                  <div className={hasSpecs ? "mt-16" : undefined}>
+                    <h3 className="text-ink text-2xl leading-tight font-semibold tracking-tight">
+                      Mõõtjoonised
+                    </h3>
+                    <p className="text-muted mt-2 text-sm leading-relaxed">
+                      Mõõdud on millimeetrites. Joonise saab avada täissuuruses.
+                    </p>
+                    <ul className="mt-6 flex flex-col gap-6">
+                      {drawings.map((drawing) => {
+                        // Drawings keep their own shape, so the size comes
+                        // from the file rather than a fixed tile.
+                        const size = webpSize(drawing.src) ?? {
+                          width: 1600,
+                          height: 1200,
+                        };
+                        return (
+                          <li key={drawing.src}>
+                            <a
+                              href={drawing.src}
+                              target="_blank"
+                              rel="noopener"
+                              className="border-line hover:border-primary-line block overflow-hidden rounded-xl border bg-white p-4 shadow-sm transition sm:p-6"
+                            >
+                              <Image
+                                src={drawing.src}
+                                alt={drawing.alt}
+                                width={size.width}
+                                height={size.height}
+                                sizes="(min-width: 896px) 56rem, 100vw"
+                                className="h-auto w-full"
+                              />
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
               </div>
             </section>
           )}
