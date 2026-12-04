@@ -233,11 +233,11 @@ const Company = () => {
                 <CategoryGrid
                   slugs={[
                     "interaktiivsed-ekraanid",
-                    "audiolahendused",
+                    "ip-kolarid",
+                    "analoogkolarid",
+                    "voimendid",
                     "vorguseadmed",
                     "interkomid",
-                    "projektorid",
-                    "laadimiskarud",
                   ]}
                 />
               </div>

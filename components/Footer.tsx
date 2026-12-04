@@ -74,10 +74,26 @@ const Footer = () => {
             </li>
             <li>
               <Link
-                href="/tooted/audiolahendused"
+                href="/tooted/ip-kolarid"
                 className="transition hover:text-ink"
               >
-                Audiolahendused
+                IP-kõlarid
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/tooted/analoogkolarid"
+                className="transition hover:text-ink"
+              >
+                Analoogkõlarid
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/tooted/voimendid"
+                className="transition hover:text-ink"
+              >
+                Võimendid
               </Link>
             </li>
             <li>

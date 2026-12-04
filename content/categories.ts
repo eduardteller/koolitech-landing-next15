@@ -1,11 +1,13 @@
 import {
   BatteryCharging,
   Camera,
+  Megaphone,
   Network,
   Package,
   PhoneCall,
   Presentation,
   Projector,
+  SlidersHorizontal,
   Speaker,
   Usb,
   Video,
@@ -56,11 +58,26 @@ export const categories = [
     Icon: Camera,
   },
   {
-    slug: "audiolahendused",
-    title: "Audiolahendused",
+    // Was "audiolahendused"; next.config.ts redirects the old URLs here.
+    slug: "ip-kolarid",
+    title: "IP-kõlarid",
     description:
-      "Sise- ja välikõlarid, võimendid ja mikrofonid klassi, aulasse ja koolihoovi.",
+      "PoE-võrgukõlarid, teadustusadapterid ja mikrofonid koolikellale ja teadaanneteks.",
     Icon: Speaker,
+  },
+  {
+    slug: "analoogkolarid",
+    title: "Analoogkõlarid",
+    description:
+      "100 V lae-, seina-, sammas-, ruupor- ja rippkõlarid klassi, aulasse ja koolihoovi.",
+    Icon: Megaphone,
+  },
+  {
+    slug: "voimendid",
+    title: "Võimendid",
+    description:
+      "Mikser- ja tsoonivõimendid koolikellale, teadaannetele ja muusikale 100 V liinil.",
+    Icon: SlidersHorizontal,
   },
   {
     slug: "videokonverentsiseadmed",

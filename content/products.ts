@@ -1,4 +1,5 @@
 import type { Product } from "@/lib/catalog";
+import { dsppaProducts } from "./products-dsppa";
 
 /* The product catalog. Adding a product is data entry: append an entry,
    put its image in public/assets/products/, and the category page, the
@@ -23,9 +24,10 @@ import type { Product } from "@/lib/catalog";
    },
 
    Order numbers use the category's position in content/categories.ts as
-   the hundreds digit (audio 4xx, intercoms 8xx), so "Kõik tooted" stays
-   grouped by category. Within interactive displays, Hisense (1–3) comes
-   first, then ITATOUCH H (1x), S (2x) and DualView (3x).
+   the hundreds digit (IP speakers 4xx, analog speakers 5xx, amplifiers 6xx,
+   intercoms 10xx), so "Kõik tooted" stays grouped by category. Within
+   interactive displays, Hisense (1–3) comes first, then ITATOUCH H (1x),
+   S (2x) and DualView (3x).
 
    A series listed in `seriesCards` (below) shows as one card in the
    catalog, with its sizes listed under it; each size keeps its own page.
@@ -1030,12 +1032,12 @@ export const products: Product[] = [
     order: 33,
   },
 
-  /* ── Audiolahendused: laekõlarid ─────────────────────────────── */
+  /* ── IP-kõlarid: laekõlarid ──────────────────────────────── */
   {
     slug: "sip-s01",
     name: "SIP-S01",
     sku: "SIP-S01",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Laekõlarid",
     size: "15 W",
     tagline: "15 W IP-laekõlar klassi, koridori ja õpetajate tuppa.",
@@ -1063,7 +1065,7 @@ export const products: Product[] = [
     slug: "sip-s01m",
     name: "SIP-S01M",
     sku: "SIP-S01M",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Laekõlarid",
     size: "15 W",
     tagline: "15 W IP-laekõlar mikrofoniga kahesuunaliseks kõneks.",
@@ -1092,7 +1094,7 @@ export const products: Product[] = [
     slug: "sip-s03t",
     name: "SIP-S03T",
     sku: "SIP-S03T",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Laekõlarid",
     size: "30 W",
     tagline: "30 W IP-laekõlar suurematesse klassidesse ja koridoridesse.",
@@ -1126,7 +1128,7 @@ export const products: Product[] = [
     slug: "sip-s03m",
     name: "SIP-S03M",
     sku: "SIP-S03M",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Laekõlarid",
     size: "30 W",
     tagline: "30 W IP-laekõlar mikrofoniga kahesuunaliseks kõneks.",
@@ -1161,7 +1163,7 @@ export const products: Product[] = [
     slug: "sip-s02",
     name: "SIP-S02",
     sku: "SIP-S02",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Laekõlarid",
     size: "50 W",
     tagline: "50 W IP-laekõlar aulasse, võimlasse ja sööklasse.",
@@ -1191,12 +1193,12 @@ export const products: Product[] = [
     order: 405,
   },
 
-  /* ── Audiolahendused: seinakõlarid ───────────────────────────── */
+  /* ── IP-kõlarid: seinakõlarid ────────────────────────────── */
   {
     slug: "sip-s13m",
     name: "SIP-S13M",
     sku: "SIP-S13M",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Seinakõlarid",
     size: "2 × 15 W",
     tagline: "Klassiruumi kõlaripaar mikrofoniga, 2 × 15 W.",
@@ -1233,7 +1235,7 @@ export const products: Product[] = [
     slug: "sip-s11",
     name: "SIP-S11",
     sku: "SIP-S11",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Seinakõlarid",
     size: "15 W",
     tagline: "15 W IP-seinakõlar siseruumidesse ja räästa alla.",
@@ -1267,7 +1269,7 @@ export const products: Product[] = [
     slug: "sip-s11h",
     name: "SIP-S11H",
     sku: "SIP-S11H",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Seinakõlarid",
     size: "15 W",
     tagline: "15 W IP-seinakõlar mikrofoniga kahesuunaliseks kõneks.",
@@ -1302,7 +1304,7 @@ export const products: Product[] = [
     slug: "sip-s11t",
     name: "SIP-S11T",
     sku: "SIP-S11T",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Seinakõlarid",
     size: "30 W",
     tagline: "30 W IP-seinakõlar võimlasse, sööklasse ja suurtesse ruumidesse.",
@@ -1336,7 +1338,7 @@ export const products: Product[] = [
     slug: "sip-s11m",
     name: "SIP-S11M",
     sku: "SIP-S11M",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Seinakõlarid",
     size: "30 W",
     tagline: "30 W IP-seinakõlar mikrofoniga kahesuunaliseks kõneks.",
@@ -1368,12 +1370,12 @@ export const products: Product[] = [
     order: 415,
   },
 
-  /* ── Audiolahendused: ruuporkõlarid ──────────────────────────── */
+  /* ── IP-kõlarid: ruuporkõlarid ───────────────────────────── */
   {
     slug: "sip-s21",
     name: "SIP-S21",
     sku: "SIP-S21",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ruuporkõlarid",
     size: "15 W",
     tagline: "15 W IP-ruuporkõlar koolihoovi, parklasse ja sissepääsude juurde.",
@@ -1406,7 +1408,7 @@ export const products: Product[] = [
     slug: "sip-s21h",
     name: "SIP-S21H",
     sku: "SIP-S21H",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ruuporkõlarid",
     size: "15 W",
     tagline: "15 W IP-ruuporkõlar mikrofoniga välikõneks.",
@@ -1440,7 +1442,7 @@ export const products: Product[] = [
     slug: "sip-s21t",
     name: "SIP-S21T",
     sku: "SIP-S21T",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ruuporkõlarid",
     size: "30 W",
     tagline: "30 W IP-ruuporkõlar staadionile ja suurtele välialadele.",
@@ -1473,7 +1475,7 @@ export const products: Product[] = [
     slug: "sip-s21m",
     name: "SIP-S21M",
     sku: "SIP-S21M",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ruuporkõlarid",
     size: "30 W",
     tagline: "30 W IP-ruuporkõlar mikrofoni ja helisisendiga.",
@@ -1507,7 +1509,7 @@ export const products: Product[] = [
     slug: "sip-s22",
     name: "SIP-S22",
     sku: "SIP-S22",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ruuporkõlarid",
     size: "15 W",
     tagline: "15 W ümar IP-ruuporkõlar välialadele.",
@@ -1540,7 +1542,7 @@ export const products: Product[] = [
     slug: "sip-s22t",
     name: "SIP-S22T",
     sku: "SIP-S22T",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ruuporkõlarid",
     size: "30 W",
     tagline: "30 W ümar IP-ruuporkõlar suurtele välialadele.",
@@ -1573,7 +1575,7 @@ export const products: Product[] = [
     slug: "sip-s26h",
     name: "SIP-S26H",
     sku: "SIP-S26H",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ruuporkõlarid",
     size: "15 W",
     tagline: "15 W IP-ruuporkõlar mikrofoni, salvestuse ja I/O-väljunditega.",
@@ -1610,7 +1612,7 @@ export const products: Product[] = [
     slug: "sip-s25v",
     name: "SIP-S25V",
     sku: "SIP-S25V",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ruuporkõlarid",
     size: "50 W",
     tagline: "50 W IP-ruuporkõlar, kuni 128 dB suurte alade katmiseks.",
@@ -1642,7 +1644,7 @@ export const products: Product[] = [
     slug: "sip-s23",
     name: "SIP-S23",
     sku: "SIP-S23",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ruuporkõlarid",
     size: "15 W",
     tagline: "Plahvatuskindel 15 W IP-ruuporkõlar tehno- ja tööstusruumidesse.",
@@ -1677,7 +1679,7 @@ export const products: Product[] = [
     slug: "sip-s23t",
     name: "SIP-S23T",
     sku: "SIP-S23T",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ruuporkõlarid",
     size: "30 W",
     tagline: "Plahvatuskindel 30 W IP-ruuporkõlar tehno- ja tööstusruumidesse.",
@@ -1709,12 +1711,12 @@ export const products: Product[] = [
     order: 430,
   },
 
-  /* ── Audiolahendused: ripp- ja projektorkõlarid ──────────────── */
+  /* ── IP-kõlarid: ripp- ja projektorkõlarid ───────────────── */
   {
     slug: "sip-s51",
     name: "SIP-S51",
     sku: "SIP-S51",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ripp- ja projektorkõlarid",
     size: "15 W",
     tagline: "15 W IP-projektorkõlar suunatud heliks koridoris ja fuajees.",
@@ -1748,7 +1750,7 @@ export const products: Product[] = [
     slug: "sip-s51h",
     name: "SIP-S51H",
     sku: "SIP-S51H",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ripp- ja projektorkõlarid",
     size: "15 W",
     tagline: "15 W IP-projektorkõlar mikrofoniga kahesuunaliseks kõneks.",
@@ -1783,7 +1785,7 @@ export const products: Product[] = [
     slug: "sip-s61t",
     name: "SIP-S61T",
     sku: "SIP-S61T",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ripp- ja projektorkõlarid",
     size: "30 W",
     tagline: "30 W IP-rippkõlar kõrgete ja avatud lagedega ruumidesse.",
@@ -1816,7 +1818,7 @@ export const products: Product[] = [
     slug: "sip-s61m",
     name: "SIP-S61M",
     sku: "SIP-S61M",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Ripp- ja projektorkõlarid",
     size: "30 W",
     tagline: "30 W IP-rippkõlar mikrofoniga kahesuunaliseks kõneks.",
@@ -1847,12 +1849,12 @@ export const products: Product[] = [
     order: 444,
   },
 
-  /* ── Audiolahendused: sammaskõlarid ──────────────────────────── */
+  /* ── IP-kõlarid: sammaskõlarid ───────────────────────────── */
   {
     slug: "sip-s31bp",
     name: "SIP-S31BP",
     sku: "SIP-S31BP",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Sammaskõlarid",
     size: "30 W",
     tagline: "30 W PoE-sammaskõlar aulasse, võimlasse ja koridori.",
@@ -1886,7 +1888,7 @@ export const products: Product[] = [
     slug: "sip-s31fp",
     name: "SIP-S31FP",
     sku: "SIP-S31FP",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Sammaskõlarid",
     size: "40 W",
     tagline: "40 W PoE-sammaskõlar aulasse ja võimlasse.",
@@ -1920,7 +1922,7 @@ export const products: Product[] = [
     slug: "sip-s31f",
     name: "SIP-S31F",
     sku: "SIP-S31F",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Sammaskõlarid",
     size: "40 W",
     tagline: "40 W IP-sammaskõlar eraldi toiteplokiga.",
@@ -1954,7 +1956,7 @@ export const products: Product[] = [
     slug: "sip-s31s",
     name: "SIP-S31S",
     sku: "SIP-S31S",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Sammaskõlarid",
     size: "60 W",
     tagline: "60 W IP-sammaskõlar suurtele saalidele.",
@@ -1988,7 +1990,7 @@ export const products: Product[] = [
     slug: "sip-s31e",
     name: "SIP-S31E",
     sku: "SIP-S31E",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Sammaskõlarid",
     size: "80 W",
     tagline: "80 W IP-sammaskõlar, valiku võimsaim.",
@@ -2019,12 +2021,12 @@ export const products: Product[] = [
     order: 455,
   },
 
-  /* ── Audiolahendused: adapterid ja moodulid ──────────────────── */
+  /* ── IP-kõlarid: adapterid ja moodulid ───────────────────── */
   {
     slug: "sip-t20",
     name: "SIP-T20",
     sku: "SIP-T20",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Adapterid",
     size: "15 W",
     tagline: "Teeb olemasolevatest analoogkõlaritest IP-kõlarid.",
@@ -2058,7 +2060,7 @@ export const products: Product[] = [
     slug: "sip-t21",
     name: "SIP-T21",
     sku: "SIP-T21",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Adapterid",
     size: "15 W",
     tagline: "IP-teadustusadapter kahe LAN-pordi ja kahe releega.",
@@ -2092,7 +2094,7 @@ export const products: Product[] = [
     slug: "sip-t22w",
     name: "SIP-T22W",
     sku: "SIP-T22W",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Adapterid",
     size: "15 W",
     tagline: "WiFi-ga teadustusadapter kohtadesse, kuhu võrgukaablit pole.",
@@ -2127,7 +2129,7 @@ export const products: Product[] = [
     slug: "sip-t30",
     name: "SIP-T30",
     sku: "SIP-T30",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Adapterid",
     size: "15 W",
     tagline: "Võrgu I/O-moodul: 8 releed, 16 häiresisendit ja 15 W võimendi.",
@@ -2158,12 +2160,12 @@ export const products: Product[] = [
     order: 464,
   },
 
-  /* ── Audiolahendused: mikrofonid ─────────────────────────────── */
+  /* ── IP-kõlarid: mikrofonid ──────────────────────────────── */
   {
     slug: "sip-m01",
     name: "SIP-M01",
     sku: "SIP-M01",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Mikrofonid",
     tagline: "IP-turvamikrofon lakke, kuuldeala kuni 8 m.",
     description:
@@ -2200,7 +2202,7 @@ export const products: Product[] = [
     slug: "sip-d31",
     name: "SIP-D31",
     sku: "SIP-D31",
-    category: "audiolahendused",
+    category: "ip-kolarid",
     series: "Mikrofonid",
     tagline: "Ühe nupuga hädaabikõne paneel mikrofoniga.",
     description:
@@ -2232,6 +2234,9 @@ export const products: Product[] = [
     image: "/assets/products/sip-d31.webp",
     order: 474,
   },
+
+  /* ── Analoogkõlarid ja võimendid: content/products-dsppa.ts ─── */
+  ...dsppaProducts,
 
   /* ── Interkomid ──────────────────────────────────────────────── */
   {
@@ -2267,7 +2272,7 @@ export const products: Product[] = [
       tonmind.network,
     ],
     image: "/assets/products/sip-d26v.webp",
-    order: 801,
+    order: 1001,
   },
   {
     slug: "sip-d32",
@@ -2304,7 +2309,7 @@ export const products: Product[] = [
       tonmind.network,
     ],
     image: "/assets/products/sip-d32.webp",
-    order: 802,
+    order: 1002,
   },
   {
     slug: "sip-m20",
@@ -2349,7 +2354,7 @@ export const products: Product[] = [
       { label: "Garantii", value: "2 aastat" },
     ],
     image: "/assets/products/sip-m20.webp",
-    order: 803,
+    order: 1003,
   },
   {
     slug: "sip-m30",
@@ -2393,6 +2398,6 @@ export const products: Product[] = [
       { label: "Garantii", value: "2 aastat" },
     ],
     image: "/assets/products/sip-m30.webp",
-    order: 804,
+    order: 1004,
   },
 ];
